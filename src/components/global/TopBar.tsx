@@ -1,5 +1,5 @@
 import { contacts, legal, publishable, whatsappLink } from "@/config/contacts";
-import { isDemo } from "@/config/site";
+import { siteMode, type SiteMode } from "@/config/site";
 import { Icon } from "@/components/ui/Icon";
 
 export const WHATSAPP_DEFAULT_MESSAGE =
@@ -9,10 +9,15 @@ export const WHATSAPP_DEFAULT_MESSAGE =
  * Barra superior (visível a partir de 1024 px).
  * Telefone e WhatsApp só aparecem quando validados e configurados (src/config/contacts.ts).
  * Seletor PT/EN omitido até existir a versão em inglês (siteConfig.englishAvailable).
+ * Reservada a contatos comerciais e idioma: sem chamada para cotação (já presente no
+ * cabeçalho e no hero).
+ * Modo público sem nenhum contato validado: não é renderizada (decisão no servidor, sem CLS).
+ * "Carreiras" continua disponível na navegação principal.
  */
-export function TopBar() {
+export function TopBar({ mode = siteMode }: { mode?: SiteMode } = {}) {
   const phone = publishable(contacts.salesPhone);
   const wa = whatsappLink(WHATSAPP_DEFAULT_MESSAGE);
+  if (!phone && !wa && mode !== "demo") return null;
   return (
     <div className="on-dark bg-bg-inverse text-caption text-ink-inverse hidden lg:block">
       <div className="container-page flex min-h-[var(--size-topbar)] items-center justify-between gap-6">
@@ -20,7 +25,7 @@ export function TopBar() {
           aria-label="Contato comercial"
           className="flex flex-wrap items-center gap-x-6 gap-y-1 py-1"
         >
-          <span className="font-semibold">Contato comercial</span>
+          {phone || wa ? <span className="font-semibold">Contato comercial</span> : null}
           {phone ? (
             <a
               href={phone.href}
@@ -40,12 +45,9 @@ export function TopBar() {
               WhatsApp de vendas
             </a>
           ) : null}
-          <a href="#cotacao" className="text-ink-inverse hover:underline">
-            Solicitar cotação técnica
-          </a>
-          {isDemo && (!phone || !wa) ? (
+          {mode === "demo" && (!phone || !wa) ? (
             <span className="text-ink-inverse-muted" data-pending="true">
-              [Demo] Telefone e WhatsApp de vendas pendentes de validação
+              [Demo] Contatos comerciais pendentes de validação
             </span>
           ) : null}
         </nav>

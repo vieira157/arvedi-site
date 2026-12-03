@@ -184,6 +184,13 @@
      xs 320 · sm 480 · md 768 · lg 1024 · nav 1280 (menu horizontal) · xl 1440 */
 }
 
+/* Telas muito estreitas (< 360 px): logotipo menor para o botão "Menu" com texto caber sem aperto. */
+@media (max-width: 359.98px) {
+  :root {
+    --size-logo-height: 1.25rem;
+  }
+}
+
 @media (min-width: 480px) {
   :root {
     --spacing-page-margin: 1.5rem;

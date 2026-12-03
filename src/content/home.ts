@@ -1,13 +1,26 @@
+import type { ImageAsset } from "@/types/content";
+
+/**
+ * Fotografia oficial do hero. Enquanto for null, o hero usa coluna única no modo
+ * público e o placeholder editorial no modo demo. Para ativar, informe um arquivo local
+ * em public/images com largura e altura reais, por exemplo:
+ * { src: "/images/hero-tubos.jpg", width: 2400, height: 1800, alt: "Descrição objetiva" }
+ */
+const heroImage: ImageAsset | null = null;
+
 /** Textos da home. Somente dados confirmados (Fase 4, item 6). */
 export const homeContent = {
   hero: {
-    eyebrow: "Grupo Arvedi · Planta de Salto (SP) desde 2012",
-    title: "Tubos de aço trefilados a frio e soldados ERW",
+    // Duas partes coerentes; espaços não separáveis evitam "(SP)" e "2012" soltos.
+    eyebrow: { group: "Grupo Arvedi", location: "Produção em Salto\u00a0(SP) desde\u00a02012" },
+    // Espaço não separável apenas em "a frio" (a expressão nunca é dividida entre linhas).
+    title: "Tubos de aço trefilados a\u00a0frio e soldados ERW",
     subtitle:
       "Tubos de aço carbono e peças tubulares sob desenho, fabricados na planta de Salto, São Paulo, para aplicações industriais.",
     proof: ["ISO 9001", "IATF 16949", "90 mil t/ano de capacidade produtiva total"],
     primaryCta: { label: "Solicitar cotação", href: "#cotacao" },
     secondaryCta: { label: "Conhecer os produtos", href: "#produtos" },
+    image: heroImage,
     imageBrief: "Close de tubos trefilados ou ERW com marcação de norma · 4:3",
   },
   capacity: {

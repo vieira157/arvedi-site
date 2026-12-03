@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import type { NavItem } from "@/types/content";
 import { Icon } from "@/components/ui/Icon";
 
@@ -9,12 +9,18 @@ import { Icon } from "@/components/ui/Icon";
  * - showModal() torna o resto da página inerte e prende o foco no painel;
  * - Esc fecha nativamente; o foco volta ao botão "Menu".
  * Submenus como <details> nativos (acordeão de um nível).
+ * Botão "Menu": área de 48 × 48 px, texto sempre visível e estado em aria-expanded.
  */
 export function MobileNav({ items }: { items: NavItem[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
-  const open = () => dialogRef.current?.showModal();
+  const [isOpen, setIsOpen] = useState(false);
+
+  const open = () => {
+    dialogRef.current?.showModal();
+    setIsOpen(true);
+  };
   const close = () => dialogRef.current?.close();
 
   return (
@@ -25,16 +31,21 @@ export function MobileNav({ items }: { items: NavItem[] }) {
         onClick={open}
         aria-haspopup="dialog"
         aria-controls="menu-principal"
-        className="btn btn-secondary btn-compact border-line-strong min-w-12 gap-2 px-3"
+        aria-expanded={isOpen}
+        data-testid="menu-button"
+        className="btn btn-secondary border-line-strong h-12 min-h-12 min-w-12 gap-2 px-3"
       >
         <Icon name="menu" />
-        <span className="max-sm:sr-only">Menu</span>
+        <span>Menu</span>
       </button>
       <dialog
         id="menu-principal"
         ref={dialogRef}
         aria-label="Menu principal"
-        onClose={() => triggerRef.current?.focus()}
+        onClose={() => {
+          setIsOpen(false);
+          triggerRef.current?.focus();
+        }}
         className="bg-surface text-ink m-0 ml-auto h-dvh max-h-none w-full max-w-md p-0 backdrop:bg-[var(--color-overlay-scrim)]"
       >
         <div className="border-line flex min-h-[var(--size-header)] items-center justify-between border-b px-4">
