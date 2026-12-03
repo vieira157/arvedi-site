@@ -1,0 +1,74 @@
+### 2026-12-03T16:17:27+00:00 npm ci
+added 453 packages, and audited 460 packages in 18s
+
+167 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+exit=0
+
+### 2026-12-03T16:17:51+00:00 npm run lint
+
+> arvedi-metalfer-site@0.1.0 lint
+> eslint .
+
+exit=0
+
+### 2026-12-03T16:17:54+00:00 npm run typecheck
+
+> arvedi-metalfer-site@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+exit=0
+
+### 2026-12-03T16:17:58+00:00 npm run test
+
+> arvedi-metalfer-site@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <copia-limpa>/arvedi-site
+
+
+ Test Files  4 passed (4)
+      Tests  23 passed (23)
+   Start at  16:17:58
+   Duration  2.19s (environment 44%, tests 34%, transform 10%, setup 9%, import 3%)
+
+exit=0
+
+### 2026-12-03T16:18:00+00:00 npm run build
+  Generating static pages using 3 workers (1/4) 
+  Generating static pages using 3 workers (2/4) 
+  Generating static pages using 3 workers (3/4) 
+✓ Generating static pages using 3 workers (4/4) in 173ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+└ ○ /robots.txt
+
+
+○  (Static)  prerendered as static content
+
+exit=0
+
+### 2026-12-03T16:18:06+00:00 npm run test:e2e
+  ✓  26 [mobile] › tests/e2e/home.spec.ts:55:1 › 3. CTA do hero leva à cotação (1.2s)
+  ✓  27 [mobile] › tests/e2e/home.spec.ts:61:1 › 4. 'Cotar este produto' pré-preenche o produto e foca o formulário (1.7s)
+  ✓  29 [mobile] › tests/e2e/home.spec.ts:93:1 › 6 e 7. mensagens de obrigatórios e foco no primeiro erro (667ms)
+  ✓  30 [mobile] › tests/e2e/home.spec.ts:104:1 › 8. sem WhatsApp configurado não há link wa.me (174ms)
+  ✓  31 [mobile] › tests/e2e/home.spec.ts:109:1 › 9. ficha técnica indisponível não vira link nem download (201ms)
+  ✓  32 [mobile] › tests/e2e/home.spec.ts:115:1 › 10. sem rolagem horizontal em 320 px (235ms)
+  ✓  33 [mobile] › tests/e2e/home.spec.ts:122:1 › 11. barra mobile não cobre o conteúdo (489ms)
+  ✓  34 [mobile] › tests/e2e/home.spec.ts:142:1 › 13. hierarquia de títulos: um único H1, sem saltos (230ms)
+  ✓  35 [mobile] › tests/e2e/home.spec.ts:153:1 › 14. nenhum link com href="#" ou vazio (207ms)
+  ✓  36 [mobile] › tests/e2e/no-js.spec.ts:5:1 › 12. informações essenciais sem JavaScript (223ms)
+  ✓  28 [mobile] › tests/e2e/home.spec.ts:74:1 › 5. avanço e retorno entre etapas sem perda de dados (7.0s)
+
+  4 skipped
+  32 passed (21.0s)
+exit=0

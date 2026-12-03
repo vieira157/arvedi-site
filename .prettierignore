@@ -1,0 +1,11 @@
+.next
+node_modules
+playwright-report
+test-results
+package-lock.json
+src/assets/fonts
+docs/screenshots
+next-env.d.ts
+*.zip
+docs/lighthouse
+docs/logs
