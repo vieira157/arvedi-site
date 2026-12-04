@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { brazilianStates, quoteConfig } from "@/config/quote";
+import { isDemo } from "@/config/site";
 import { products } from "@/content/products";
 import { applications } from "@/content/applications";
 import { Icon } from "@/components/ui/Icon";
@@ -106,11 +107,19 @@ export function QuoteForm() {
     return () => window.removeEventListener(QUOTE_PREFILL_EVENT, onPrefill);
   }, [onPrefill]);
 
-  const focusFirst = (keys: string[]) => {
-    const first = keys[0];
-    if (!first) return;
-    const el = first === "files" ? fileInputRef.current : document.getElementById(`quote-${first}`);
+  // Foco no primeiro erro somente depois que o resumo de erros foi renderizado: focar antes
+  // deixava o campo empurrado para fora da tela pelo resumo (comprovado em 320 × 568).
+  const pendingFocusRef = useRef<string | null>(null);
+  useEffect(() => {
+    const key = pendingFocusRef.current;
+    if (!key) return;
+    pendingFocusRef.current = null;
+    const el = key === "files" ? fileInputRef.current : document.getElementById(`quote-${key}`);
     el?.focus();
+  }, [summary]);
+
+  const focusFirst = (keys: string[]) => {
+    pendingFocusRef.current = keys[0] ?? null;
   };
 
   const reportErrors = (errs: QuoteErrors, order: string[]) => {
@@ -261,10 +270,14 @@ export function QuoteForm() {
               ? "1 campo precisa de correção:"
               : `${summary.length} campos precisam de correção:`}
           </p>
-          <ul className="mt-2 list-disc pl-5">
+          <ul className="mt-2 list-disc space-y-1 pl-5">
             {summary.map((key) => (
               <li key={key}>
-                <a href={`#quote-${key}`} className="link-inline text-error">
+                {/* Alvo de toque ≥ 28 px de altura (WCAG 2.5.8 pede 24 px). */}
+                <a
+                  href={`#quote-${key}`}
+                  className="link-inline text-error inline-block min-h-7 py-1"
+                >
                   {fieldLabels[key]}: {errors[key as keyof QuoteErrors]}
                 </a>
               </li>
@@ -507,9 +520,9 @@ export function QuoteForm() {
                   Anexo técnico
                 </label>
                 <p id="quote-files-hint" className="field-hint mt-1">
-                  PDF, DWG, DXF ou STEP, até {quoteConfig.maxAttachments} arquivos. Tamanho máximo:
-                  a definir (pendente de validação). Na demonstração, os arquivos não saem do seu
-                  computador.
+                  PDF, DWG, DXF ou STEP, até {quoteConfig.maxAttachments} arquivos.
+                  {isDemo ? " Tamanho máximo: a definir (pendente de validação)." : null} Na
+                  demonstração, os arquivos não saem do seu computador.
                 </p>
                 <input
                   ref={fileInputRef}
