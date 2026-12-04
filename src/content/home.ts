@@ -17,22 +17,27 @@ export const homeContent = {
     title: "Tubos de aço trefilados a\u00a0frio e soldados ERW",
     subtitle:
       "Tubos de aço carbono e peças tubulares sob desenho, fabricados na planta de Salto, São Paulo, para aplicações industriais.",
-    proof: ["ISO 9001", "IATF 16949", "90 mil t/ano de capacidade produtiva total"],
+    // Número e unidade unidos por espaços não separáveis (\u00a0): "90 mil t/ano" nunca quebra.
+    proof: ["ISO 9001", "IATF 16949", "90\u00a0mil\u00a0t/ano de capacidade produtiva total"],
     primaryCta: { label: "Solicitar cotação", href: "#cotacao" },
     secondaryCta: { label: "Conhecer os produtos", href: "#produtos" },
     image: heroImage,
     imageBrief: "Close de tubos trefilados ou ERW com marcação de norma · 4:3",
   },
+  /**
+   * Capacidade. Espaços não separáveis (\u00a0) só dentro de "90 mil t/ano", "30 mil t/ano",
+   * "60 mil t/ano", "Salto (SP)", "desde 2012" e "Grupo Arvedi"; o restante da frase quebra normalmente.
+   */
   capacity: {
-    total: { value: "90 mil", unit: "t/ano", label: "Capacidade produtiva total" },
+    total: { value: "90\u00a0mil", unit: "t/ano", label: "Capacidade produtiva total" },
     breakdownTitle: "Por linha de produto",
     breakdown: [
-      { value: "30 mil", unit: "t/ano", label: "de tubos trefilados" },
-      { value: "60 mil", unit: "t/ano", label: "de tubos soldados" },
+      { value: "30\u00a0mil", unit: "t/ano", label: "de tubos trefilados" },
+      { value: "60\u00a0mil", unit: "t/ano", label: "de tubos soldados" },
     ],
     context:
-      "Capacidade produtiva total de 90 mil t/ano na planta de Salto (SP), sendo 30 mil t/ano de tubos trefilados e 60 mil t/ano de tubos soldados.",
-    origin: "Planta de Salto (SP) · em operação desde 2012 · Grupo Arvedi",
+      "Capacidade produtiva total de 90\u00a0mil\u00a0t/ano na planta de Salto\u00a0(SP), sendo 30\u00a0mil\u00a0t/ano de tubos trefilados e 60\u00a0mil\u00a0t/ano de tubos soldados.",
+    origin: "Planta de Salto\u00a0(SP) · em operação desde\u00a02012 · Grupo\u00a0Arvedi",
   },
   group: {
     title: "Grupo Arvedi",
