@@ -29,13 +29,14 @@ export function Footer() {
           <Logo linked={false} />
           <p className="text-small text-ink-muted mt-4">
             Tubos de aço trefilados a frio, tubos soldados ERW e peças tubulares sob desenho.
-            Empresa do Grupo Arvedi.
+            Empresa do Grupo{"\u00a0"}Arvedi.
           </p>
         </div>
 
         <nav aria-label="Navegação do rodapé">
           <h3 className="heading-4 mb-3">Navegação</h3>
-          <ul className="space-y-1">
+          {/* Mobile: duas colunas (cada link mantém 44 px de altura); ≥768 px: uma coluna. */}
+          <ul className="grid grid-cols-2 gap-x-6 md:block md:space-y-1">
             {mainNavigation.map((item) => (
               <li key={item.label}>
                 <a
