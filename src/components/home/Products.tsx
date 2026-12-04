@@ -1,6 +1,7 @@
 import { products } from "@/content/products";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProductCard } from "./ProductCard";
+import { ProductRail } from "./ProductRail";
 import { Icon } from "@/components/ui/Icon";
 
 export function Products() {
@@ -19,17 +20,17 @@ export function Products() {
           Deslize para o lado para ver as {products.length} linhas{" "}
           <Icon name="arrow-right" size={16} />
         </p>
-        {/* Mobile: faixa com rolagem horizontal só com CSS (sem JS, todos os cards no DOM). ≥768 px: grade. */}
-        <ul
-          className="relative -mx-[var(--spacing-page-margin)] mt-3 flex snap-x snap-mandatory [scroll-padding-inline:var(--spacing-page-margin)] gap-4 overflow-x-auto px-[var(--spacing-page-margin)] pb-4 md:mx-0 md:mt-10 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-4"
-          aria-describedby="produtos-rolagem"
-        >
+        <ProductRail>
           {products.map((product) => (
-            <li key={product.id} className="flex w-[85%] shrink-0 snap-start md:w-auto">
+            <li
+              key={product.id}
+              data-product-card
+              className="flex w-[85%] shrink-0 snap-start md:w-auto"
+            >
               <ProductCard product={product} />
             </li>
           ))}
-        </ul>
+        </ProductRail>
         <p className="mt-8">
           Precisa de outra especificação?{" "}
           <a href="#cotacao" className="link-inline font-semibold">

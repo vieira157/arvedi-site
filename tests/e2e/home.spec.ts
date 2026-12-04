@@ -108,7 +108,13 @@ test("8. sem WhatsApp configurado não há link wa.me", async ({ page }) => {
 
 test("9. ficha técnica indisponível não vira link nem download", async ({ page }) => {
   const card = page.locator("#produto-tubos-trefilados-a-frio");
-  await expect(card.getByTestId("datasheet-status")).toContainText("Documento em atualização");
+  if (process.env.NEXT_PUBLIC_SITE_MODE === "public") {
+    // Público: estado pendente oculto, sem link.
+    await expect(card.getByTestId("datasheet-status")).toHaveCount(0);
+  } else {
+    await expect(card.getByTestId("datasheet-status")).toContainText("Documento em atualização");
+  }
+  await expect(card.getByRole("link", { name: /Ficha técnica/ })).toHaveCount(0);
   await expect(page.locator('a[href*="Tabelas-t"]')).toHaveCount(0);
 });
 

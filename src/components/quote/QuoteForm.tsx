@@ -87,6 +87,8 @@ export function QuoteForm() {
       product: detail.product ?? t.product,
       application: detail.application ?? t.application,
     }));
+    // Um produto vindo do card resolve um eventual erro "Selecione o produto".
+    if (detail.product) setErrors((e) => ({ ...e, product: undefined }));
     setStep((s) => (s === "done" ? "contact" : s));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     sectionTopRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
@@ -229,6 +231,24 @@ export function QuoteForm() {
       </h3>
       {step === "contact" ? (
         <p className="text-caption text-ink-muted">Depois: necessidade técnica.</p>
+      ) : null}
+      {step === "contact" && (technical.product || technical.application) ? (
+        <p
+          className="text-small bg-surface-technical mt-3 rounded-[var(--radius-control)] px-3 py-2"
+          data-testid="quote-preselection"
+        >
+          {technical.product ? (
+            <>
+              Produto selecionado: <strong>{technical.product}</strong>.{" "}
+            </>
+          ) : null}
+          {technical.application ? (
+            <>
+              Aplicação selecionada: <strong>{technical.application}</strong>.{" "}
+            </>
+          ) : null}
+          Você pode alterar na etapa 2.
+        </p>
       ) : null}
 
       {summary.length > 0 ? (

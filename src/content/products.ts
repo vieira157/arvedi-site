@@ -10,7 +10,9 @@ export const products: Product[] = [
   {
     id: "tubos-trefilados-a-frio",
     quoteValue: "Tubos trefilados a frio",
-    name: "Tubos trefilados a frio",
+    // Espaços não separáveis (\u00a0) nos nomes evitam palavras soltas no título do card
+    // ("a frio", "de calor", "sob desenho"). `quoteValue` continua com espaços comuns.
+    name: "Tubos trefilados a\u00a0frio",
     description:
       "Tubos de aço carbono trefilados a frio, com ou sem tratamento térmico posterior, para requisitos dimensionais restritivos.",
     image: null,
@@ -42,7 +44,7 @@ export const products: Product[] = [
   {
     id: "tubos-caldeiras-trocadores",
     quoteValue: "Tubos para caldeiras e trocadores de calor",
-    name: "Tubos para caldeiras e trocadores de calor",
+    name: "Tubos para caldeiras e trocadores de\u00a0calor",
     description:
       "Tubos de aço carbono soldados para caldeiras, superaquecedores, economizadores, evaporadores, condensadores e serpentinas.",
     image: null,
@@ -61,7 +63,7 @@ export const products: Product[] = [
   {
     id: "pecas-tubulares-sob-desenho",
     quoteValue: "Peças tubulares sob desenho",
-    name: "Peças tubulares sob desenho",
+    name: "Peças tubulares sob\u00a0desenho",
     description:
       "Peças semiacabadas produzidas a partir de tubos soldados ou trefilados, conforme o desenho e as tolerâncias do cliente.",
     image: null,
