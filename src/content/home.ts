@@ -41,6 +41,7 @@ export const homeContent = {
   },
   group: {
     title: "Grupo Arvedi",
-    text: "A Arvedi Metalfer Brasil integra o Grupo Arvedi, grupo siderúrgico de origem italiana. A planta brasileira, em Salto (SP), opera desde 2012.",
+    // Espaços não separáveis em "Grupo Arvedi", "Salto (SP)" e "desde 2012".
+    text: "A Arvedi Metalfer Brasil integra o Grupo\u00a0Arvedi, grupo siderúrgico de origem italiana. A planta brasileira, em Salto\u00a0(SP), opera desde\u00a02012.",
   },
 } as const;

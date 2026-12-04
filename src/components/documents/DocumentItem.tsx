@@ -29,15 +29,21 @@ export function DocumentItem({
   if (!view.visible) return null;
   const Heading = headingLevel;
 
+  const isExternalPage = doc.format === "Página" && view.external && view.actionable;
   const meta = [
-    doc.format,
+    // Página externa: o tipo já aparece em "Página externa (site atual)".
+    isExternalPage ? null : doc.format,
     doc.sizeBytes ? formatBytes(doc.sizeBytes) : null,
     doc.language,
     doc.publishedAt ? formatDate(doc.publishedAt) : null,
     doc.version ? `Versão ${doc.version}` : null,
     doc.issuer ? `Emissor: ${doc.issuer}` : null,
     doc.validUntil ? `Válido até ${formatDate(doc.validUntil)}` : null,
-    view.external && view.actionable ? "Arquivo externo (site atual)" : null,
+    view.external && view.actionable
+      ? doc.format === "Página"
+        ? "Página externa (site atual)"
+        : "Arquivo externo (site atual)"
+      : null,
   ].filter(Boolean) as string[];
 
   const accessibleTail = [doc.format, doc.sizeBytes ? formatBytes(doc.sizeBytes) : null]
@@ -58,7 +64,15 @@ export function DocumentItem({
           <p className="text-small text-ink-muted mt-1">{doc.description}</p>
         ) : null}
         {meta.length > 0 ? (
-          <p className="text-caption text-ink-muted mt-1">{meta.join(" · ")}</p>
+          // Cada metadado fica inteiro na linha ("Ano-base 2025", "Versão CO-01", "2,0 MB").
+          <p className="text-caption text-ink-muted mt-1" data-testid="document-meta">
+            {meta.map((item, i) => (
+              <span key={item}>
+                {i > 0 ? " · " : null}
+                <span className="whitespace-nowrap">{item}</span>
+              </span>
+            ))}
+          </p>
         ) : null}
 
         <div className="mt-1 flex flex-wrap items-center gap-2">
@@ -71,9 +85,9 @@ export function DocumentItem({
           {view.actionable && doc.url ? (
             <a href={doc.url} target="_blank" rel="noopener" className="link-arrow">
               <Icon name={view.external ? "external" : "download"} size={18} />
-              {actionLabel}
+              {actionLabel}{" "}
+              {/* Espaço fora do sr-only: o nome acessível não junta "Acessar" ao título. */}
               <span className="sr-only">
-                {" "}
                 {doc.title}
                 {accessibleTail ? ` (${accessibleTail})` : ""}, abre em nova aba
               </span>
