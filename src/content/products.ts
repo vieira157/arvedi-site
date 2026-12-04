@@ -14,7 +14,7 @@ export const products: Product[] = [
     // ("a frio", "de calor", "sob desenho"). `quoteValue` continua com espaços comuns.
     name: "Tubos trefilados a\u00a0frio",
     description:
-      "Tubos de aço carbono trefilados a frio, com ou sem tratamento térmico posterior, para requisitos dimensionais restritivos.",
+      "Tubos de aço carbono trefilados a\u00a0frio, com ou sem tratamento térmico posterior, para requisitos dimensionais restritivos.",
     image: null,
     imageBrief: "Produto · 4:3",
     standards: {

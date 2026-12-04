@@ -3,8 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { brazilianStates, quoteConfig } from "@/config/quote";
 import { isDemo } from "@/config/site";
-import { products } from "@/content/products";
-import { applications } from "@/content/applications";
 import { Icon } from "@/components/ui/Icon";
 import { SelectField, TextField, TextareaField, describedBy } from "./fields";
 import { ConsentField } from "./ConsentField";
@@ -25,9 +23,6 @@ import {
 } from "./validation";
 
 type Step = "contact" | "technical" | "review" | "done";
-
-const productOptions = [...products.map((p) => p.quoteValue), "Ainda não sei"];
-const applicationOptions = [...applications.map((a) => a.quoteValue), "Outra aplicação"];
 
 const stepTitle: Record<Step, string> = {
   contact: "Etapa 1 de 2 – Contato",
@@ -50,7 +45,14 @@ const fieldLabels: Record<string, string> = {
  * Cotação técnica – MODO DEMONSTRATIVO.
  * Não envia e-mail, não grava dados, não integra CRM e não envia arquivos.
  */
-export function QuoteForm() {
+export function QuoteForm({
+  productOptions,
+  applicationOptions,
+}: {
+  /** Opções vindas do servidor (content/quote-options.ts). */
+  productOptions: string[];
+  applicationOptions: string[];
+}) {
   const [step, setStep] = useState<Step>("contact");
   const [contact, setContact] = useState<QuoteContact>(emptyContact);
   const [technical, setTechnical] = useState<QuoteTechnical>(emptyTechnical);
@@ -273,11 +275,9 @@ export function QuoteForm() {
           <ul className="mt-2 list-disc space-y-1 pl-5">
             {summary.map((key) => (
               <li key={key}>
-                {/* Alvo de toque ≥ 28 px de altura (WCAG 2.5.8 pede 24 px). */}
-                <a
-                  href={`#quote-${key}`}
-                  className="link-inline text-error inline-block min-h-7 py-1"
-                >
+                {/* Alvo de toque ≥ 28 px de altura (WCAG 2.5.8 pede 24 px); `block` mantém o
+                    marcador da lista alinhado à primeira linha. */}
+                <a href={`#quote-${key}`} className="link-inline text-error block min-h-7 py-1">
                   {fieldLabels[key]}: {errors[key as keyof QuoteErrors]}
                 </a>
               </li>

@@ -13,7 +13,7 @@ export const documents: DocumentEntry[] = [
   // ---------- Fichas técnicas (links atuais quebrados) ----------
   {
     id: "ficha-tubos-trefilados",
-    title: "Ficha técnica – Tubos trefilados a frio",
+    title: "Ficha técnica – Tubos trefilados a\u00a0frio",
     category: "Fichas técnicas",
     status: "updating",
     format: "PDF",

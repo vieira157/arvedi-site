@@ -4,6 +4,7 @@ import { resolveDocumentView } from "@/lib/documents";
 import { formatBytes, formatDate } from "@/lib/format";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
+import { keepHyphenatedWords } from "@/lib/typography";
 
 /**
  * Documento reutilizável. Estados: disponível, em atualização, indisponível, arquivo externo,
@@ -59,7 +60,9 @@ export function DocumentItem({
     >
       <Icon name="document" size={24} className="text-brand mt-0.5" />
       <div className="min-w-0 flex-1">
-        <Heading className="text-brand-strong font-semibold">{doc.title}</Heading>
+        <Heading className="text-brand-strong font-semibold">
+          {keepHyphenatedWords(doc.title)}
+        </Heading>
         {doc.description && !compact ? (
           <p className="text-small text-ink-muted mt-1">{doc.description}</p>
         ) : null}

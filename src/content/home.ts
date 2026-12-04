@@ -16,7 +16,7 @@ export const homeContent = {
     // Espaço não separável apenas em "a frio" (a expressão nunca é dividida entre linhas).
     title: "Tubos de aço trefilados a\u00a0frio e soldados ERW",
     subtitle:
-      "Tubos de aço carbono e peças tubulares sob desenho, fabricados na planta de Salto, São Paulo, para aplicações industriais.",
+      "Tubos de aço carbono e peças tubulares sob desenho, fabricados na planta de Salto, São\u00a0Paulo, para aplicações industriais.",
     // Número e unidade unidos por espaços não separáveis (\u00a0): "90 mil t/ano" nunca quebra.
     proof: ["ISO 9001", "IATF 16949", "90\u00a0mil\u00a0t/ano de capacidade produtiva total"],
     primaryCta: { label: "Solicitar cotação", href: "#cotacao" },
