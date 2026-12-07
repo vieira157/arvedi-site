@@ -16,7 +16,7 @@ export const homeContent = {
     // Espaço não separável apenas em "a frio" (a expressão nunca é dividida entre linhas).
     title: "Tubos de aço trefilados a\u00a0frio e soldados ERW",
     subtitle:
-      "Tubos de aço carbono e peças tubulares sob desenho, fabricados na planta de Salto, São Paulo, para aplicações industriais.",
+      "Tubos de aço carbono e peças tubulares sob desenho, fabricados na planta de Salto, São\u00a0Paulo, para aplicações industriais.",
     // Número e unidade unidos por espaços não separáveis (\u00a0): "90 mil t/ano" nunca quebra.
     proof: ["ISO 9001", "IATF 16949", "90\u00a0mil\u00a0t/ano de capacidade produtiva total"],
     primaryCta: { label: "Solicitar cotação", href: "#cotacao" },
@@ -41,6 +41,7 @@ export const homeContent = {
   },
   group: {
     title: "Grupo Arvedi",
-    text: "A Arvedi Metalfer Brasil integra o Grupo Arvedi, grupo siderúrgico de origem italiana. A planta brasileira, em Salto (SP), opera desde 2012.",
+    // Espaços não separáveis em "Grupo Arvedi", "Salto (SP)" e "desde 2012".
+    text: "A Arvedi Metalfer Brasil integra o Grupo\u00a0Arvedi, grupo siderúrgico de origem italiana. A planta brasileira, em Salto\u00a0(SP), opera desde\u00a02012.",
   },
 } as const;

@@ -1,6 +1,11 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { QuoteForm } from "@/components/quote/QuoteForm";
+import { QuoteForm as Form } from "@/components/quote/QuoteForm";
+import { quoteApplicationOptions, quoteProductOptions } from "@/content/quote-options";
+
+const QuoteForm = () => (
+  <Form productOptions={quoteProductOptions} applicationOptions={quoteApplicationOptions} />
+);
 import { QUOTE_PREFILL_EVENT } from "@/components/quote/events";
 
 beforeAll(() => {

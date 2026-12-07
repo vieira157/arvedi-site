@@ -47,7 +47,10 @@
     scroll-behavior: smooth;
     /* o cabeçalho fixo nunca cobre o destino de âncoras nem o elemento focado */
     scroll-padding-top: calc(var(--size-header) + var(--spacing-4));
-    scroll-padding-bottom: calc(var(--size-bottom-bar) + env(safe-area-inset-bottom, 0px));
+    /* Barra mobile + folga para o contorno de foco: nada focado fica sob a barra (WCAG 2.4.11). */
+    scroll-padding-bottom: calc(
+      var(--size-bottom-bar) + var(--spacing-4) + env(safe-area-inset-bottom, 0px)
+    );
   }
   @media (prefers-reduced-motion: reduce) {
     html {

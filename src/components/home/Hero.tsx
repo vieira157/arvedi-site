@@ -65,7 +65,8 @@ export function Hero({
             <a href={hero.primaryCta.href} className="btn btn-primary" data-testid="hero-cta">
               {hero.primaryCta.label}
               <Icon name="arrow-right" />
-            </a>
+            </a>{" "}
+            {/* Espaço textual: sem CSS os dois links não se juntam. */}
             <a href={hero.secondaryCta.href} className="btn btn-secondary">
               {hero.secondaryCta.label}
             </a>

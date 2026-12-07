@@ -4,6 +4,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PendingNote } from "@/components/ui/PendingNote";
 import { QuotePrefillLink } from "@/components/quote/QuotePrefillLink";
 import { Icon } from "@/components/ui/Icon";
+import { keepHyphenatedWords } from "@/lib/typography";
 
 /**
  * Áreas atendidas. Sem recomendação automática de produto e sem certificação associada
@@ -35,7 +36,7 @@ export function Applications() {
                   id={`aplicacao-${area.id}-titulo`}
                   className="heading-4 text-brand-strong md:mt-2"
                 >
-                  {area.name}
+                  {keepHyphenatedWords(area.name)}
                 </h3>
                 {isDemo && area.typicalUses.items.length > 0 ? (
                   <details className="mt-3" data-pending="true">

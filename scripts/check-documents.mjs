@@ -32,8 +32,12 @@ const docsSource = read("src/content/documents.ts");
 const base = /const CURRENT_SITE = "([^"]+)"/.exec(docsSource)?.[1] ?? "";
 const blocks = docsSource.split(/\n\s*\{\s*(?=\n?\s*id:|id:)/).slice(1);
 const docs = blocks.map((block) => {
+  // Escapes \u00a0 do código-fonte viram espaço comum na saída.
   const field = (name) =>
-    new RegExp(`${name}:\\s*(\`[^\`]*\`|"[^"]*")`).exec(block)?.[1]?.slice(1, -1);
+    new RegExp(`${name}:\\s*(\`[^\`]*\`|"[^"]*")`)
+      .exec(block)?.[1]
+      ?.slice(1, -1)
+      .replace(/\\u00a0/g, " ");
   const url = field("url")?.replace("${CURRENT_SITE}", base);
   return {
     id: field("id"),

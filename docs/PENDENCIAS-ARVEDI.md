@@ -1,6 +1,6 @@
 # Pendências da Arvedi – home v1
 
-Versão: 2026-12-03 · Projeto: `arvedi-site` (home aprovada provisoriamente)
+Versão: 2026-12-04 · Projeto: `arvedi-site` (home tecnicamente homologada para revisão humana final; não autorizada para publicação)
 
 Este manifesto complementa `src/content/pending.ts`. Todo item abaixo é
 **CONTEÚDO PENDENTE DE VALIDAÇÃO PELA ARVEDI** até que a evidência indicada seja entregue.
@@ -10,7 +10,7 @@ Este manifesto complementa `src/content/pending.ts`. Todo item abaixo é
 - **Bloqueia homologação:** impede testar a home com conteúdo e fluxos reais em um ambiente de
   homologação (staging) acessível à equipe da Arvedi.
 - **Bloqueia publicação:** impede colocar o novo site no ar para o público.
-- **Estado atual:** situação em 2026-12-03 no repositório.
+- **Estado atual:** situação em 2026-12-04 no branch `review/home-complete`.
 
 Resumo: **14 itens bloqueiam a homologação** e **36 bloqueiam a publicação** (os 14 da homologação
 mais 22 próprios da publicação). A lista consolidada está no final.
@@ -43,7 +43,7 @@ mais 22 próprios da publicação). A lista consolidada está no final.
 | C4  | Destinatários das cotações        | Quem recebe cada cotação                         | Envio real impossível                                           | Sim                  | Sim                 | Não definido (`recipientEmail = null`)           | Lista de destinatários e regra de distribuição  |
 | C5  | Processo de atendimento dos leads | Prazos internos, responsável, retorno ao cliente | Sem processo, a cotação não tem dono                            | Sim                  | Sim                 | Não definido                                     | Fluxo documentado (quem, como, em quanto tempo) |
 | C6  | CRM                               | Ferramenta que receberá os leads                 | Sem integração; e-mail pode servir na v1                        | Não                  | Não                 | Não definido (`crm = null`)                      | Nome da ferramenta e acesso para integração     |
-| C7  | Aplicações atendidas              | Confirmar as 5 áreas exibidas                    | Seção de aplicações                                             | Sim                  | Sim                 | Exibidas como "áreas atendidas" com aviso        | Lista aprovada pela engenharia de vendas        |
+| C7  | Aplicações atendidas              | Confirmar as 5 áreas exibidas                    | Seção de aplicações                                             | Sim                  | Sim                 | Exibidas como áreas atendidas; aviso só no demo  | Lista aprovada pela engenharia de vendas        |
 | C8  | Relação aplicações × produtos     | Quais produtos atendem cada aplicação            | Nenhuma recomendação automática é exibida                       | Não                  | Não                 | Oculto no público; listado como pendente no demo | Tabela aprovada pela engenharia de vendas       |
 
 ## 3. Engenharia e Qualidade
@@ -54,7 +54,7 @@ mais 22 próprios da publicação). A lista consolidada está no final.
 | E2  | Dimensões                          | Faixas de diâmetro/seção, espessura e comprimento         | Não exibidas                                       | Não                  | Não                 | Não exibido                               | Tabelas técnicas oficiais (planilha)     |
 | E3  | Tipos de aço                       | Graus disponíveis por norma                               | Não exibidos; campo livre na cotação               | Não                  | Não                 | Não exibido                               | Lista oficial                            |
 | E4  | Estados de fornecimento            | Estados por norma (ex.: EN 10305)                         | Não exibidos; campo livre na cotação               | Não                  | Não                 | Não exibido                               | Lista oficial                            |
-| E5  | Escopo da NBR 5580                 | Linha de produto e escopo certificados                    | Credibilidade: oculta no público; Qualidade: aviso | Não                  | Sim                 | Pendente; exibe na faixa após validação   | Certificado + indicação da linha coberta |
+| E5  | Escopo da NBR 5580                 | Linha de produto e escopo certificados                    | Oculta no público (todas as seções); aviso no demo | Não                  | Sim                 | Pendente; exibida após validação          | Certificado + indicação da linha coberta |
 | E6  | Escopo da NBR 5590                 | Idem                                                      | Idem                                               | Não                  | Sim                 | Idem                                      | Certificado + indicação da linha coberta |
 | E7  | Fichas técnicas atualizadas        | 4 PDFs (links atuais com erro 404)                        | Downloads de fichas ocultos                        | Não                  | Sim                 | "Documento em atualização" (somente demo) | 4 PDFs revisados + planilhas editáveis   |
 | E8  | Validade e versão dos certificados | ISO 9001 e IATF 16949 em arquivos separados, com validade | Hoje um PDF único sem validade informada           | Não                  | Sim                 | Arquivo combinado, externo                | PDFs separados + datas de validade       |
@@ -93,10 +93,10 @@ mais 22 próprios da publicação). A lista consolidada está no final.
 | T6  | Proteção contra spam                | Carregada somente no formulário                                   | Necessária antes do envio real                    | Sim                  | Sim                 | Não existe (sem reCAPTCHA global)        | Solução escolhida e testada                                   |
 | T7  | SMTP ou serviço transacional        | Envio dos e-mails de cotação                                      | Envio real                                        | Sim                  | Sim                 | Não definido                             | Serviço configurado (SPF/DKIM)                                |
 | T8  | Monitoramento                       | Disponibilidade e erros                                           | Operação                                          | Não                  | Sim                 | Não definido                             | Ferramenta e alertas configurados                             |
-| T9  | Backup                              | Código, conteúdo e anexos                                         | Recuperação                                       | Não                  | Sim                 | Repositório Git local criado; sem remoto | Repositório remoto + política de backup                       |
+| T9  | Backup                              | Código, conteúdo e anexos                                         | Recuperação                                       | Não                  | Sim                 | Remoto no GitHub; sem política de backup | Repositório remoto + política de backup                       |
 | T10 | Logs                                | Registro de acesso e erros, sem dados pessoais em excesso         | Operação e LGPD                                   | Não                  | Sim                 | Não definido                             | Política de logs                                              |
 | T11 | Ambientes de homologação e produção | Separação de ambientes, variáveis e acessos                       | Homologação                                       | Sim                  | Sim                 | Somente local                            | Ambientes criados                                             |
-| T12 | Migração dos PDFs                   | Documentos hoje hospedados no site atual                          | Links quebram quando o site atual for substituído | Não                  | Sim                 | Links externos verificados em 2026-12-03 | PDFs copiados para o novo site + `npm run check:documents` OK |
+| T12 | Migração dos PDFs                   | Documentos hoje hospedados no site atual                          | Links quebram quando o site atual for substituído | Não                  | Sim                 | Links externos verificados em 2026-12-04 | PDFs copiados para o novo site + `npm run check:documents` OK |
 
 ---
 

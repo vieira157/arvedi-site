@@ -1,5 +1,5 @@
 import { homeContent } from "@/content/home";
-import { certifications } from "@/content/certifications";
+import { certificationsForMode } from "@/content/certifications";
 import { siteMode, type SiteMode } from "@/config/site";
 import type { Certification } from "@/types/content";
 import { Icon } from "@/components/ui/Icon";
@@ -11,7 +11,7 @@ import { Icon } from "@/components/ui/Icon";
  * content/certifications.ts (sem alteração no componente).
  */
 export function credibilityCertifications(mode: SiteMode): Certification[] {
-  return certifications.filter((c) => c.scopeStatus === "validated" || mode === "demo");
+  return certificationsForMode(mode);
 }
 
 /**
