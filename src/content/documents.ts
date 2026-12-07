@@ -13,7 +13,7 @@ export const documents: DocumentEntry[] = [
   // ---------- Fichas técnicas (links atuais quebrados) ----------
   {
     id: "ficha-tubos-trefilados",
-    title: "Ficha técnica – Tubos trefilados a frio",
+    title: "Ficha técnica – Tubos trefilados a\u00a0frio",
     category: "Fichas técnicas",
     status: "updating",
     format: "PDF",
@@ -47,7 +47,7 @@ export const documents: DocumentEntry[] = [
   // ---------- Qualidade ----------
   {
     id: "certificados-iso-iatf",
-    title: "Certificados ISO 9001 e IATF 16949",
+    title: "Certificados ISO\u00a09001 e IATF\u00a016949",
     category: "Qualidade",
     status: "external",
     url: `${CURRENT_SITE}/2025/02/Certificados-Arvedi-9001-e-IATF.pdf`,

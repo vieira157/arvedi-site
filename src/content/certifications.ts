@@ -1,4 +1,5 @@
 import type { Certification } from "@/types/content";
+import type { SiteMode } from "@/config/site";
 
 export const certifications: Certification[] = [
   {
@@ -36,3 +37,11 @@ export const certifications: Certification[] = [
     documentId: null,
   },
 ];
+
+/**
+ * Certificações exibidas em um modo. Público: somente escopo validado. Demo: todas, com aviso
+ * nas pendentes. Para publicar NBR 5580/5590, basta mudar `scopeStatus` para "validated".
+ */
+export function certificationsForMode(mode: SiteMode): Certification[] {
+  return certifications.filter((c) => c.scopeStatus === "validated" || mode === "demo");
+}

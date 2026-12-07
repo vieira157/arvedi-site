@@ -1,10 +1,11 @@
-# Arvedi Metalfer Brasil – Nova página inicial (Fase 4)
+# Arvedi Metalfer Brasil – Nova página inicial
 
 Fundação técnica e nova home do site da Arvedi Metalfer Brasil: design tokens, componentes globais,
 página inicial, cotação técnica **em modo demonstrativo**, SEO básico e testes.
 
-> **Status:** protótipo para aprovação. **Não publicar**, não apontar DNS e não substituir o site atual.
-> Nenhum formulário envia dados. Páginas internas ainda não existem.
+> **Status:** HOME TECNICAMENTE HOMOLOGADA PARA REVISÃO HUMANA FINAL. **NÃO ESTÁ AUTORIZADA PARA
+> PUBLICAÇÃO.** Não publicar, não apontar DNS e não substituir o site atual. Nenhum formulário envia
+> dados. Páginas internas ainda não existem. Resultados em `docs/RELATORIO-VALIDACAO-HOME.md`.
 
 ---
 
@@ -56,6 +57,16 @@ npm run start
 | Auditoria de acessibilidade (axe-core, WCAG 2.0/2.1/2.2 A e AA)                                 | `npm run test:a11y`       |
 | Verificação HTTP dos links de documentos (veja abaixo)                                          | `npm run check:documents` |
 
+Os testes de interface usam o build existente; informe o mesmo modo no build e nos testes:
+
+```bash
+NEXT_PUBLIC_SITE_MODE=public npm run build && NEXT_PUBLIC_SITE_MODE=public npm run test:e2e
+```
+
+```bash
+NEXT_PUBLIC_SITE_MODE=demo npm run build && NEXT_PUBLIC_SITE_MODE=demo npm run test:e2e
+```
+
 Em ambientes com proxy HTTP, o `fetch` do Node só usa o proxy com `NODE_USE_ENV_PROXY=1`:
 
 ```bash
@@ -72,28 +83,31 @@ src/
   assets/fonts/        IBM Plex Sans 400/500/600/700 (WOFF2 latino, licença SIL OFL)
   components/
     global/            SkipLink, TopBar, Header, DesktopNav, MobileNav, Logo, Footer, MobileActionBar
-    home/              Hero, Credibility, Products, ProductCard, Applications, Differentials,
+    home/              Hero, Credibility, Products, ProductRail, ProductCard, Applications, Differentials,
                        Quality, GroupEsg, DocumentCenter, SocialProof, QuoteSection
     quote/             QuoteForm (2 etapas), fields, validation, ConsentField, QuotePrefillLink, events
     documents/         DocumentItem (estados de documento)
     ui/                Icon, PendingNote, MediaSlot, SectionHeading
   config/              site.ts (modo, URL, logotipo) · contacts.ts (contatos, WhatsApp, legal) · quote.ts
   content/             products, applications, differentials, certifications, documents,
-                       navigation, home, social-proof, pending (registro de pendências)
-  lib/                 documents.ts (estado dos documentos), format.ts, seo.ts (JSON-LD), cn.ts
+                       navigation, home, social-proof, quote-options, pending (registro de pendências)
+  lib/                 documents.ts (estado dos documentos), format.ts, seo.ts (JSON-LD), cn.ts,
+                       typography.tsx (palavras com hífen sem quebra)
   styles/tokens.css    ÚNICO arquivo com valores de cor
   types/               tipos de conteúdo e documentos
 public/brand/          logotipo atual (PNG, sem alteração)
 public/images/         destino das fotografias oficiais
 scripts/               check-documents.mjs
 tests/unit/            Vitest
-tests/e2e/             Playwright + axe-core
+tests/e2e/             Playwright + axe-core (um arquivo por bloco da homologação; helpers/)
 docs/                  PENDENCIAS-ARVEDI.md, RELATORIO-VALIDACAO-HOME.md, VERIFICACAO-DOCUMENTOS.md,
-                       screenshots/ (capturas finais), lighthouse/ (relatórios JSON), logs/
+                       screenshots/ (capturas finais; sections/ por seção), lighthouse/ (JSON), logs/
 ```
 
 **Componentes de servidor por padrão.** Só usam JavaScript no cliente: `DesktopNav`, `MobileNav`,
-`MobileActionBar`, `QuoteForm` (e campos) e `QuotePrefillLink`.
+`MobileActionBar`, `ProductRail`, `QuoteForm` (e campos) e `QuotePrefillLink`. O `QuoteForm` recebe as
+opções de produto e aplicação prontas do servidor (`content/quote-options.ts`): assim, dados pendentes
+(normas por produto, usos por aplicação) não vão para o JavaScript público.
 
 ## Documentação do projeto
 
@@ -109,7 +123,9 @@ docs/                  PENDENCIAS-ARVEDI.md, RELATORIO-VALIDACAO-HOME.md, VERIFI
 - `demo` (padrão): mostra tarjas **[Demo]** e avisos de conteúdo pendente, o bloco
   "FOTOGRAFIA REAL DA ARVEDI A SER FORNECIDA" e o estado "Documento em atualização".
 - `public`: oculta tudo o que está pendente (fichas técnicas, normas não validadas, usos por aplicação,
-  placeholders de foto). Os avisos exigidos também no público (escopo NBR pendente) continuam.
+  NBR 5580/5590 com escopo pendente, placeholders de foto, contatos não validados). Nenhum aviso de
+  pendência aparece; a única exceção funcional é o consentimento LGPD pendente na revisão da cotação,
+  que explica por que o envio real está desabilitado.
 
 Indexação: bloqueada (`noindex` + `robots.txt` com `Disallow: /`) enquanto `ALLOW_INDEXING` não for `true`.
 
@@ -135,7 +151,7 @@ Indexação: bloqueada (`noindex` + `robots.txt` com `Disallow: /`) enquanto `AL
 | Produtos (descrição, normas, imagem, rota futura, ficha)    | `src/content/products.ts`                  |
 | Aplicações / áreas atendidas                                | `src/content/applications.ts`              |
 | Diferenciais confirmados e pendentes                        | `src/content/differentials.ts`             |
-| Certificações                                               | `src/content/certifications.ts`            |
+| Certificações (`scopeStatus: "validated"` publica uma NBR)  | `src/content/certifications.ts`            |
 | Documentos                                                  | `src/content/documents.ts`                 |
 | Menu                                                        | `src/content/navigation.ts`                |
 | Prova social (só com autorização)                           | `src/content/social-proof.ts`              |
@@ -202,7 +218,7 @@ Registro completo em `src/content/pending.ts`:
 - **Envio real da cotação** (`quoteConfig.backendEnabled = false`)
 - **Downloads das fichas técnicas** (arquivos inexistentes)
 - **Prova social** (lista vazia ⇒ seção não renderizada)
-- **Páginas internas** ("Ver especificações" aparece como "página ainda não publicada" só no demo)
+- **Páginas internas** ("Especificações em preparação" aparece só no demo; nenhum link sem destino)
 - **Vídeo** no hero
 - **Indexação** por buscadores
 - **Cookies/analytics**: nenhum script de terceiros; por isso não há aviso de cookies nesta versão

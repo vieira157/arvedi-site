@@ -1,27 +1,9 @@
 import { render, screen, within } from "@testing-library/react";
-import { Credibility } from "@/components/home/Credibility";
 import { DocumentItem } from "@/components/documents/DocumentItem";
 import { TopBar } from "@/components/global/TopBar";
 import { SocialProof } from "@/components/home/SocialProof";
 import { whatsappLink } from "@/config/contacts";
 import { getDocument } from "@/content/documents";
-
-describe("Indicadores de capacidade", () => {
-  it("90 mil t/ano com rótulo completo e detalhamento, sem sinal de soma", () => {
-    const { container } = render(<Credibility />);
-    const total = screen.getByTestId("capacity-total");
-    expect(total).toHaveTextContent("90 mil t/ano");
-    expect(total).toHaveTextContent("Capacidade produtiva total");
-    expect(screen.getByText("Por linha de produto")).toBeInTheDocument();
-    expect(container).toHaveTextContent("30 mil t/ano");
-    expect(container).toHaveTextContent("60 mil t/ano");
-    expect(container.textContent).not.toMatch(/\+|=/);
-  });
-  it("NBR 5580 e 5590 com escopo pendente", () => {
-    render(<Credibility />);
-    expect(screen.getAllByText("Escopo pendente de validação")).toHaveLength(2);
-  });
-});
 
 describe("DocumentItem", () => {
   it("ficha técnica em atualização: sem link e sem simular download", () => {

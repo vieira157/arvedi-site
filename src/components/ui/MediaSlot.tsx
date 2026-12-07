@@ -16,6 +16,7 @@ export function MediaSlot({
   ratio = "4 / 3",
   priority = false,
   sizes = "(min-width: 1024px) 33vw, 100vw",
+  showPlaceholder = isDemo,
   className,
 }: {
   image: ImageAsset | null;
@@ -23,6 +24,8 @@ export function MediaSlot({
   ratio?: string;
   priority?: boolean;
   sizes?: string;
+  /** Exibir o placeholder quando não houver imagem (padrão: somente no modo demo). */
+  showPlaceholder?: boolean;
   className?: string;
 }) {
   if (image) {
@@ -40,7 +43,7 @@ export function MediaSlot({
       </div>
     );
   }
-  if (!isDemo) return null;
+  if (!showPlaceholder) return null;
   return (
     <div
       aria-hidden="true"

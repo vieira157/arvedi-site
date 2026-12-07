@@ -1,5 +1,5 @@
 import { documents } from "@/content/documents";
-import { siteMode } from "@/config/site";
+import { siteMode, type SiteMode } from "@/config/site";
 import { resolveDocumentView } from "@/lib/documents";
 import type { DocumentCategory } from "@/types/documents";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -14,10 +14,19 @@ const categories: DocumentCategory[] = [
 ];
 
 /**
+ * Conta apenas documentos que podem ser abertos. Sem nenhum disponível, a categoria aparece
+ * como "Em revisão" (nunca "0 documentos" nem a contagem de itens sem arquivo).
+ */
+export function documentCountLabel(available: number): string {
+  if (available === 0) return "Em revisão";
+  return available === 1 ? "1 documento" : `${available} documentos`;
+}
+
+/**
  * Central de documentos em acordeão nativo (<details>): funciona sem JavaScript,
  * é operável por teclado e evita repetir na página documentos já mostrados nas seções.
  */
-export function DocumentCenter() {
+export function DocumentCenter({ mode = siteMode }: { mode?: SiteMode } = {}) {
   return (
     <section id="documentos" aria-labelledby="documentos-titulo" className="section bg-bg-alt">
       <div className="container-page">
@@ -30,7 +39,8 @@ export function DocumentCenter() {
           {categories.map((category) => {
             const visible = documents
               .filter((d) => d.category === category)
-              .filter((d) => resolveDocumentView(d, siteMode).visible);
+              .filter((d) => resolveDocumentView(d, mode).visible);
+            const available = visible.filter((d) => resolveDocumentView(d, mode).actionable).length;
             return (
               <details
                 key={category}
@@ -38,9 +48,12 @@ export function DocumentCenter() {
                 data-testid={`doc-category-${category}`}
               >
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-2 [&::-webkit-details-marker]:hidden">
-                  <h3 className="heading-4 text-brand-strong">{category}</h3>
-                  <span className="text-caption text-ink-muted flex items-center gap-2">
-                    {visible.length === 1 ? "1 documento" : `${visible.length} documentos`}
+                  <h3 className="heading-4 text-brand-strong">{category}</h3>{" "}
+                  <span
+                    className="text-caption text-ink-muted flex items-center gap-2"
+                    data-testid="doc-category-count"
+                  >
+                    {documentCountLabel(available)}
                     <Icon
                       name="chevron-down"
                       className="transition-transform group-open:rotate-180"
@@ -48,9 +61,10 @@ export function DocumentCenter() {
                   </span>
                 </summary>
                 <div className="pb-4">
-                  {visible.length > 0 ? (
-                    visible.map((doc) => <DocumentItem key={doc.id} doc={doc} />)
-                  ) : (
+                  {visible.map((doc) => (
+                    <DocumentItem key={doc.id} doc={doc} mode={mode} />
+                  ))}
+                  {available === 0 ? (
                     <p className="text-ink-muted py-2">
                       Documentos em revisão.{" "}
                       <a href="#cotacao" className="link-inline">
@@ -58,7 +72,7 @@ export function DocumentCenter() {
                       </a>
                       .
                     </p>
-                  )}
+                  ) : null}
                 </div>
               </details>
             );

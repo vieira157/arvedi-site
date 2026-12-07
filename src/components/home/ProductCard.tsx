@@ -65,7 +65,7 @@ export function ProductCard({ product }: { product: Product }) {
               data-pending="true"
             >
               <Icon name="info" size={16} />
-              Ver especificações: página ainda não publicada
+              Especificações em preparação
             </p>
           ) : null}
 

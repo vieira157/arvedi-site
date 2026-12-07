@@ -1,5 +1,6 @@
 import { contacts, publishable, whatsappLink } from "@/config/contacts";
 import { QuoteForm } from "@/components/quote/QuoteForm";
+import { quoteApplicationOptions, quoteProductOptions } from "@/content/quote-options";
 import { PendingNote } from "@/components/ui/PendingNote";
 import { Icon } from "@/components/ui/Icon";
 
@@ -64,7 +65,10 @@ export function QuoteSection() {
           )}
         </div>
         <div className="lg:col-span-7">
-          <QuoteForm />
+          <QuoteForm
+            productOptions={quoteProductOptions}
+            applicationOptions={quoteApplicationOptions}
+          />
         </div>
       </div>
     </section>

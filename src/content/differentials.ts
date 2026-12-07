@@ -1,24 +1,28 @@
 import type { Differential } from "@/types/content";
 
-/** Somente diferenciais confirmados (Fase 4, item 6). */
+/**
+ * Somente diferenciais confirmados (Fase 4, item 6).
+ * Espaços não separáveis (\u00a0) mantêm unidos número e unidade, códigos de certificação,
+ * "Salto (SP)", "desde 2012" e "Grupo Arvedi"; o restante do texto quebra normalmente.
+ */
 export const differentials: Differential[] = [
   {
     id: "duas-rotas",
     icon: "layers",
     title: "Trefilação a frio e solda ERW",
-    text: "Tubos trefilados a frio e tubos soldados ERW produzidos na planta de Salto (SP).",
+    text: "Tubos trefilados a frio e tubos soldados ERW produzidos na planta de Salto\u00a0(SP).",
   },
   {
     id: "capacidade",
     icon: "gauge",
-    title: "Capacidade produtiva total de 90 mil t/ano",
-    text: "Sendo 30 mil t/ano de tubos trefilados e 60 mil t/ano de tubos soldados.",
+    title: "Capacidade produtiva total de 90\u00a0mil\u00a0t/ano",
+    text: "Sendo 30\u00a0mil\u00a0t/ano de tubos trefilados e 60\u00a0mil\u00a0t/ano de tubos soldados.",
   },
   {
     id: "qualidade",
     icon: "certificate",
     title: "Gestão da qualidade certificada",
-    text: "Certificações ISO 9001 e IATF 16949, com certificados disponíveis para consulta.",
+    text: "Certificações ISO\u00a09001 e IATF\u00a016949, com certificados disponíveis para consulta.",
   },
   {
     id: "sob-desenho",
@@ -29,14 +33,14 @@ export const differentials: Differential[] = [
   {
     id: "planta",
     icon: "location",
-    title: "Planta em Salto (SP) desde 2012",
-    text: "Operação industrial no Brasil desde 2012, no estado de São Paulo.",
+    title: "Planta em Salto\u00a0(SP) desde\u00a02012",
+    text: "Operação industrial no Brasil desde\u00a02012, no estado de São\u00a0Paulo.",
   },
   {
     id: "grupo",
     icon: "group",
-    title: "Integração ao Grupo Arvedi",
-    text: "Empresa integrada ao Grupo Arvedi, de origem italiana.",
+    title: "Integração ao Grupo\u00a0Arvedi",
+    text: "Empresa integrada ao Grupo\u00a0Arvedi, de origem italiana.",
   },
 ];
 
