@@ -1,0 +1,12 @@
+Vídeos da home (hero)
+
+Coloque aqui somente vídeos curtos, sem som e em loop, gravados na Arvedi.
+Proibido: banco de imagens, vídeo gerado por IA apresentado como registro real, texto dentro do vídeo.
+
+Arquivos esperados (detalhes em docs/ROTEIRO-FOTOS-E-VIDEO.md):
+  hero-1600.webm, hero-1600.mp4  (desktop, 1600 x 1200)
+  hero-960.webm,  hero-960.mp4   (tablet, 768 a 1023 px, 960 x 720)
+  (abaixo de 768 px o vídeo não toca: fica o pôster)
+  hero-poster.jpg                (primeiro quadro do vídeo, 1600 x 1200)
+
+Para ativar, preencha `heroVideo` em src/content/home.ts.

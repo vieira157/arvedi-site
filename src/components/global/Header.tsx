@@ -12,7 +12,7 @@ export function Header() {
   return (
     <header className="border-line bg-bg sticky top-0 z-[var(--z-header)] border-b">
       <div className="container-page flex h-[var(--size-header)] items-center gap-4">
-        <Logo priority />
+        <Logo preload />
         <div className="nav:gap-4 ml-auto flex items-center gap-3">
           <DesktopNav items={mainNavigation} />
           <a href="#cotacao" className="btn btn-primary btn-compact hidden md:inline-flex">

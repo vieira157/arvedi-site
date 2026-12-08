@@ -14,7 +14,7 @@ export function MediaSlot({
   image,
   brief,
   ratio = "4 / 3",
-  priority = false,
+  preload = false,
   sizes = "(min-width: 1024px) 33vw, 100vw",
   showPlaceholder = isDemo,
   className,
@@ -22,7 +22,8 @@ export function MediaSlot({
   image: ImageAsset | null;
   brief: string;
   ratio?: string;
-  priority?: boolean;
+  /** Pré-carrega a imagem (LCP acima da dobra). `priority` está obsoleto no Next 16. */
+  preload?: boolean;
   sizes?: string;
   /** Exibir o placeholder quando não houver imagem (padrão: somente no modo demo). */
   showPlaceholder?: boolean;
@@ -37,7 +38,7 @@ export function MediaSlot({
           width={image.width}
           height={image.height}
           sizes={sizes}
-          priority={priority}
+          preload={preload}
           className="h-full w-full object-cover"
         />
       </div>

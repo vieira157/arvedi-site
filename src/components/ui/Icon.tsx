@@ -7,6 +7,8 @@ const paths: Record<IconName, React.ReactNode> = {
   ),
   whatsapp: <path d="M3 21l1.7-4.9A9 9 0 1 1 8 19.5z" />,
   "arrow-right": <path d="M5 12h14M13 6l6 6-6 6" />,
+  play: <path d="M8 5v14l11-7z" />,
+  pause: <path d="M8 5v14M16 5v14" />,
   "chevron-down": <path d="m6 9 6 6 6-6" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,

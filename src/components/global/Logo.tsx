@@ -9,11 +9,12 @@ import { siteConfig } from "@/config/site";
 export function Logo({
   variant = "color",
   linked = true,
-  priority = false,
+  preload = false,
 }: {
   variant?: "color" | "negative";
   linked?: boolean;
-  priority?: boolean;
+  /** Pré-carrega o logotipo (acima da dobra). `priority` está obsoleto no Next 16. */
+  preload?: boolean;
 }) {
   const { colorPng, colorSvg, negativeSvg } = siteConfig.logo;
   const src = variant === "negative" ? negativeSvg : (colorSvg ?? colorPng.src);
@@ -25,7 +26,7 @@ export function Logo({
       alt={linked ? "Arvedi Metalfer Brasil – início" : "Arvedi Metalfer Brasil"}
       width={colorPng.width}
       height={colorPng.height}
-      priority={priority}
+      preload={preload}
       unoptimized={src.endsWith(".svg")}
       style={{ height: "var(--size-logo-height)", width: "auto" }}
     />

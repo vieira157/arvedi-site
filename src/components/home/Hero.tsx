@@ -1,7 +1,8 @@
 import { homeContent } from "@/content/home";
 import { siteMode, type SiteMode } from "@/config/site";
-import type { ImageAsset } from "@/types/content";
+import type { ImageAsset, LoopVideo as LoopVideoAsset } from "@/types/content";
 import { MediaSlot } from "@/components/ui/MediaSlot";
+import { LoopVideo } from "@/components/ui/LoopVideo";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
 
@@ -10,19 +11,31 @@ import { cn } from "@/lib/cn";
  *
  * Estados de composição (decididos no servidor, sem troca em tempo de execução → sem CLS):
  * - com fotografia oficial (`hero.image`): duas colunas a partir de 1024 px, texto à esquerda;
+ * - com vídeo (`hero.video`): mesma composição; o pôster do vídeo ocupa o lugar da foto e o vídeo
+ *   só entra depois da página carregada (ver LoopVideo);
  * - modo demo sem fotografia: mesmas duas colunas, com o placeholder no espaço da foto;
  * - modo público sem fotografia: coluna única alinhada à margem esquerda do contêiner
  *   (a mesma das seções seguintes), largura máxima de 832 px, sem espaço reservado.
  */
 export function Hero({
   image = homeContent.hero.image,
+  video = homeContent.hero.video,
   mode = siteMode,
 }: {
   image?: ImageAsset | null;
+  video?: LoopVideoAsset | null;
   mode?: SiteMode;
 } = {}) {
   const { hero } = homeContent;
-  const hasMedia = image !== null || mode === "demo";
+  const hasMedia = image !== null || video !== null || mode === "demo";
+  const mediaProps = {
+    brief: hero.imageBrief,
+    ratio: "4 / 3",
+    preload: true,
+    sizes: "(min-width: 1024px) 50vw, 100vw",
+    showPlaceholder: mode === "demo",
+    className: "max-lg:![aspect-ratio:16/9]",
+  };
 
   return (
     <section id="inicio" aria-labelledby="hero-titulo" className="bg-bg">
@@ -72,16 +85,12 @@ export function Hero({
             </a>
           </div>
         </div>
-        {hasMedia ? (
-          <MediaSlot
-            image={image}
-            brief={hero.imageBrief}
-            ratio="4 / 3"
-            priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            showPlaceholder={mode === "demo"}
-            className="max-lg:![aspect-ratio:16/9]"
-          />
+        {video ? (
+          <LoopVideo sources={video.sources}>
+            <MediaSlot image={video.poster} {...mediaProps} />
+          </LoopVideo>
+        ) : hasMedia ? (
+          <MediaSlot image={image} {...mediaProps} />
         ) : null}
       </div>
     </section>

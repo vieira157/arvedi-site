@@ -87,7 +87,7 @@ src/
                        Quality, GroupEsg, DocumentCenter, SocialProof, QuoteSection
     quote/             QuoteForm (2 etapas), fields, validation, ConsentField, QuotePrefillLink, events
     documents/         DocumentItem (estados de documento)
-    ui/                Icon, PendingNote, MediaSlot, SectionHeading
+    ui/                Icon, PendingNote, MediaSlot, LoopVideo, SectionHeading
   config/              site.ts (modo, URL, logotipo) · contacts.ts (contatos, WhatsApp, legal) · quote.ts
   content/             products, applications, differentials, certifications, documents,
                        navigation, home, social-proof, quote-options, pending (registro de pendências)
@@ -97,6 +97,7 @@ src/
   types/               tipos de conteúdo e documentos
 public/brand/          logotipo atual (PNG, sem alteração)
 public/images/         destino das fotografias oficiais
+public/videos/         destino do vídeo curto do hero (opcional)
 scripts/               check-documents.mjs
 tests/unit/            Vitest
 tests/e2e/             Playwright + axe-core (um arquivo por bloco da homologação; helpers/)
@@ -105,7 +106,7 @@ docs/                  PENDENCIAS-ARVEDI.md, RELATORIO-VALIDACAO-HOME.md, VERIFI
 ```
 
 **Componentes de servidor por padrão.** Só usam JavaScript no cliente: `DesktopNav`, `MobileNav`,
-`MobileActionBar`, `ProductRail`, `QuoteForm` (e campos) e `QuotePrefillLink`. O `QuoteForm` recebe as
+`MobileActionBar`, `ProductRail`, `LoopVideo`, `QuoteForm` (e campos) e `QuotePrefillLink`. O `QuoteForm` recebe as
 opções de produto e aplicação prontas do servidor (`content/quote-options.ts`): assim, dados pendentes
 (normas por produto, usos por aplicação) não vão para o JavaScript público.
 
@@ -185,7 +186,9 @@ claro. Quando a Arvedi fornecer os SVGs oficiais, copie-os para `public/brand/` 
 `siteConfig.logo.colorSvg` e `siteConfig.logo.negativeSvg` em `src/config/site.ts`. A variante negativa só
 é exibida com arquivo oficial. Não redesenhar nem vetorizar automaticamente.
 
-### Fotografias oficiais
+### Fotografias e vídeo oficiais
+
+Roteiro de produção (cenas, proporções, resoluções, regras e checklist): `docs/ROTEIRO-FOTOS-E-VIDEO.md`.
 
 1. Salve o original em alta resolução no arquivo da empresa e a versão de trabalho (JPEG/PNG grande) em
    `public/images/`.
@@ -219,7 +222,8 @@ Registro completo em `src/content/pending.ts`:
 - **Downloads das fichas técnicas** (arquivos inexistentes)
 - **Prova social** (lista vazia ⇒ seção não renderizada)
 - **Páginas internas** ("Especificações em preparação" aparece só no demo; nenhum link sem destino)
-- **Vídeo** no hero
+- **Vídeo** no hero: estrutura pronta (`heroVideo` em `src/content/home.ts`, componente `LoopVideo`),
+  inativa enquanto não houver vídeo real; abaixo de 768 px e com movimento reduzido fica só o pôster
 - **Indexação** por buscadores
 - **Cookies/analytics**: nenhum script de terceiros; por isso não há aviso de cookies nesta versão
 

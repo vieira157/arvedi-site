@@ -20,6 +20,24 @@ export interface ImageAsset {
   alt: string;
 }
 
+/** Arquivo de vídeo local (public/videos). `media` permite uma versão menor para telas pequenas. */
+export interface VideoSource {
+  src: string;
+  type: "video/webm" | "video/mp4";
+  /** Ex.: "(max-width: 767px)". A primeira fonte compatível é usada; sem `media`, vale para todas. */
+  media?: string;
+}
+
+/**
+ * Vídeo curto, sem som e em loop, de imagens reais da Arvedi. Decorativo: a informação está no texto.
+ * O `poster` é um quadro do próprio vídeo, exibido primeiro (é o LCP), sem movimento, quando o vídeo
+ * não carrega e para quem pede menos movimento.
+ */
+export interface LoopVideo {
+  poster: ImageAsset;
+  sources: VideoSource[];
+}
+
 /** Rota interna planejada; `published: false` = página ainda não existe. */
 export interface PlannedRoute {
   href: string;
@@ -100,4 +118,6 @@ export type IconName =
   | "drawing"
   | "group"
   | "layers"
-  | "warning";
+  | "warning"
+  | "play"
+  | "pause";

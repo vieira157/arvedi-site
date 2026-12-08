@@ -1,4 +1,4 @@
-import type { ImageAsset } from "@/types/content";
+import type { ImageAsset, LoopVideo } from "@/types/content";
 
 /**
  * Fotografia oficial do hero. Enquanto for null, o hero usa coluna única no modo
@@ -7,6 +7,22 @@ import type { ImageAsset } from "@/types/content";
  * { src: "/images/hero-tubos.jpg", width: 2400, height: 1800, alt: "Descrição objetiva" }
  */
 const heroImage: ImageAsset | null = null;
+
+/**
+ * Vídeo curto do hero (opcional, sem som, em loop), só a partir de 768 px; no celular fica o
+ * pôster. Enquanto for null, nada muda na página.
+ * Só use imagens reais da Arvedi (roteiro em docs/ROTEIRO-FOTOS-E-VIDEO.md). Exemplo:
+ * {
+ *   poster: { src: "/videos/hero-poster.jpg", width: 1600, height: 1200, alt: "Descrição objetiva do quadro" },
+ *   sources: [
+ *     { src: "/videos/hero-960.webm", type: "video/webm", media: "(max-width: 1023px)" },
+ *     { src: "/videos/hero-960.mp4", type: "video/mp4", media: "(max-width: 1023px)" },
+ *     { src: "/videos/hero-1600.webm", type: "video/webm" },
+ *     { src: "/videos/hero-1600.mp4", type: "video/mp4" },
+ *   ],
+ * }
+ */
+const heroVideo: LoopVideo | null = null;
 
 /** Textos da home. Somente dados confirmados (Fase 4, item 6). */
 export const homeContent = {
@@ -22,7 +38,8 @@ export const homeContent = {
     primaryCta: { label: "Solicitar cotação", href: "#cotacao" },
     secondaryCta: { label: "Conhecer os produtos", href: "#produtos" },
     image: heroImage,
-    imageBrief: "Close de tubos trefilados ou ERW com marcação de norma · 4:3",
+    video: heroVideo,
+    imageBrief: "Foto ou vídeo curto sem som (close de tubos com marcação de norma) · 4:3",
   },
   /**
    * Capacidade. Espaços não separáveis (\u00a0) só dentro de "90 mil t/ano", "30 mil t/ano",
